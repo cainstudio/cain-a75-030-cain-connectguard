@@ -1,0 +1,21 @@
+{
+  "artifacts": {
+    "findings.json": {
+      "bytes": 14856,
+      "sha256": "2fc8fa57d9cc060316e79f9a55dc13c48c87054546fad97416c7d4778b95a46e"
+    },
+    "report.md": {
+      "bytes": 1938,
+      "sha256": "2955e91ce45bde263baf5a163564b70b376a2e312e3aed88b7136bcc67144d0c"
+    }
+  },
+  "created_at": "2026-12-04T11:16:53Z",
+  "engine": "business_boundary",
+  "engine_module": "cain_a75_engines/bizconnector/engine.py",
+  "name": "Business-System Connector Review",
+  "note": "SHA-256 integrity record only. Not a signature, not an attestation, not a certification. For a signed record use KEYSTONE or the CAIN-42 evidence paths.",
+  "schema": "cain42.agentic75.delivery.v1",
+  "signed": false,
+  "sku": "CAIN-A75-030",
+  "status": "DELIVERABLE"
+}
